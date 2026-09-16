@@ -10,8 +10,8 @@
   --color-accent: #E8873A;
   --color-border: rgba(242, 240, 234, 0.1);
 
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Work Sans', sans-serif;
 
   --wrap: 1080px;
   --radius: 14px;
@@ -142,7 +142,9 @@ p { margin: 0 0 1em; color: var(--color-text-muted); max-width: 60ch; }
 .hero-inner { max-width: 640px; }
 
 .hero-kicker {
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
   color: var(--color-accent);
   margin-bottom: 20px;
   font-weight: 500;
