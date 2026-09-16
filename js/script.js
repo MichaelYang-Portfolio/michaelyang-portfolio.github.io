@@ -8,7 +8,6 @@ if (toggle && nav) {
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // Close menu after a link is tapped
   nav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       nav.classList.remove('is-open');
@@ -17,8 +16,8 @@ if (toggle && nav) {
   });
 }
 
-// Title block "revision" field shows the current year
-const yearEl = document.getElementById('tb-year');
+// Footer year
+const yearEl = document.getElementById('footer-year');
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
