@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael Yang — Mechanical Engineering Portfolio</title>
+<meta name="description" content="Mechanical engineering student portfolio — design, analysis, and manufacturing projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="gridlines" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="mark" aria-label="Home">
+      <svg viewBox="0 0 40 40" width="28" height="28" class="mark-svg">
+        <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="4" fill="currentColor"/>
+        <line x1="20" y1="2" x2="20" y2="8" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="20" y1="32" x2="20" y2="38" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="2" y1="20" x2="8" y2="20" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="32" y1="20" x2="38" y2="20" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+      <span>M. YANG</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="assets/resume.pdf" class="btn btn-ghost btn-small nav-resume">Resume</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="hero-kicker">Mechanical Engineering — Class of 2027</p>
+      <h1>Michael Yang designs and builds mechanical systems that hold up under real loads.</h1>
+      <p class="hero-lede">Currently studying mechanical engineering, with hands-on work spanning CAD modeling, structural analysis, and prototyping on the machine shop floor. This is a record of what I've built and what I learned building it.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View projects</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-figure" aria-hidden="true">
+      <svg viewBox="0 0 420 420" class="hero-svg" id="hero-svg">
+        <!-- gear assembly line art -->
+        <g class="draw-in">
+          <circle cx="210" cy="210" r="120" class="path-a"/>
+          <g class="gear-teeth">
+            <!-- generated teeth via JS-free static paths -->
+          </g>
+          <circle cx="210" cy="210" r="86" class="path-b"/>
+          <circle cx="210" cy="210" r="20" class="path-c"/>
+          <line x1="210" y1="90" x2="210" y2="60" class="path-d"/>
+          <line x1="210" y1="330" x2="210" y2="360" class="path-d"/>
+          <line x1="90" y1="210" x2="60" y2="210" class="path-d"/>
+          <line x1="330" y1="210" x2="360" y2="210" class="path-d"/>
+          <line x1="126" y1="126" x2="104" y2="104" class="path-d"/>
+          <line x1="294" y1="294" x2="316" y2="316" class="path-d"/>
+          <line x1="294" y1="126" x2="316" y2="104" class="path-d"/>
+          <line x1="126" y1="294" x2="104" y2="316" class="path-d"/>
+        </g>
+        <text x="210" y="405" text-anchor="middle" class="hero-svg-label">ASSY-014 · REV C</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>A selection of design, analysis, and fabrication work.</p>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <div class="project-media" style="--tint:#5C93B8">
+            <span class="project-tag">FSAE — SUSPENSION</span>
+          </div>
+          <div class="project-body">
+            <h3>Formula SAE Suspension Redesign</h3>
+            <p>Redesigned the front double-wishbone geometry to cut unsprung mass by 18% while holding target camber gain within 0.5° across the full travel range.</p>
+            <dl class="spec-list">
+              <div><dt>Tools</dt><dd>SolidWorks, Lotus Suspension Analysis, MATLAB</dd></div>
+              <div><dt>Role</dt><dd>Lead suspension designer, 4-person subteam</dd></div>
+              <div><dt>Outcome</dt><dd>Built and track-tested on the 2026 competition car</dd></div>
+            </dl>
+            <a href="#" class="project-link">View writeup</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-media" style="--tint:#E8873A">
+            <span class="project-tag">PROSTHETICS — DESIGN</span>
+          </div>
+          <div class="project-body">
+            <h3>Low-Cost 3D-Printed Prosthetic Hand</h3>
+            <p>Designed an underactuated tendon-driven hand for a nonprofit prosthetics initiative, targeting sub-$50 material cost without sacrificing grip force.</p>
+            <dl class="spec-list">
+              <div><dt>Tools</dt><dd>Fusion 360, FDM printing, Arduino</dd></div>
+              <div><dt>Role</dt><dd>Mechanism design and prototyping</dd></div>
+              <div><dt>Outcome</dt><dd>3 field-tested units, 12N average pinch force</dd></div>
+            </dl>
+            <a href="#" class="project-link">View writeup</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-media" style="--tint:#7A9E7E">
+            <span class="project-tag">THERMAL — ANALYSIS</span>
+          </div>
+          <div class="project-body">
+            <h3>Compact Heat Exchanger Optimization</h3>
+            <p>Ran a parametric CFD sweep on fin geometry for a plate-fin heat exchanger, improving heat transfer per unit pressure drop by 23%.</p>
+            <dl class="spec-list">
+              <div><dt>Tools</dt><dd>ANSYS Fluent, Python, SolidWorks</dd></div>
+              <div><dt>Role</dt><dd>Independent course capstone project</dd></div>
+              <div><dt>Outcome</dt><dd>Top-scoring design in senior thermal systems course</dd></div>
+            </dl>
+            <a href="#" class="project-link">View writeup</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-media" style="--tint:#B85C6B">
+            <span class="project-tag">ROBOTICS — MANUFACTURING</span>
+          </div>
+          <div class="project-body">
+            <h3>CNC-Machined Robotic Gripper</h3>
+            <p>Machined an aluminum two-finger parallel gripper from raw stock, writing and verifying the toolpaths on a 3-axis Haas mill.</p>
+            <dl class="spec-list">
+              <div><dt>Tools</dt><dd>Mastercam, Haas VF-2, SolidWorks</dd></div>
+              <div><dt>Role</dt><dd>Design, CAM programming, machining</dd></div>
+              <div><dt>Outcome</dt><dd>Integrated into department's pick-and-place demo cell</dd></div>
+            </dl>
+            <a href="#" class="project-link">View writeup</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p>Tools and methods I use regularly, organized like a bill of materials.</p>
+      </div>
+
+      <div class="bom">
+        <div class="bom-row bom-head">
+          <span>Item</span><span>Category</span><span>Proficiency</span>
+        </div>
+        <div class="bom-row">
+          <span>SolidWorks / Fusion 360</span><span>CAD &amp; Modeling</span><span class="bar" style="--pct:90%"></span>
+        </div>
+        <div class="bom-row">
+          <span>ANSYS (Static, Thermal, Fluent)</span><span>Simulation &amp; FEA</span><span class="bar" style="--pct:75%"></span>
+        </div>
+        <div class="bom-row">
+          <span>MATLAB / Python</span><span>Analysis &amp; Scripting</span><span class="bar" style="--pct:80%"></span>
+        </div>
+        <div class="bom-row">
+          <span>Manual mill, lathe, 3-axis CNC</span><span>Manufacturing</span><span class="bar" style="--pct:70%"></span>
+        </div>
+        <div class="bom-row">
+          <span>GD&amp;T / ASME Y14.5</span><span>Drafting Standards</span><span class="bar" style="--pct:65%"></span>
+        </div>
+        <div class="bom-row">
+          <span>FDM &amp; resin 3D printing</span><span>Rapid Prototyping</span><span class="bar" style="--pct:85%"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section about">
+    <div class="wrap about-grid">
+      <div class="about-frame" aria-hidden="true">
+        <svg viewBox="0 0 300 360" class="about-svg">
+          <rect x="4" y="4" width="292" height="352" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="4" y1="24" x2="296" y2="24" stroke="currentColor" stroke-width="1"/>
+          <text x="14" y="17" class="about-svg-label">PHOTO — PLACEHOLDER</text>
+          <line x1="20" y1="60" x2="280" y2="340" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 4"/>
+          <line x1="280" y1="60" x2="20" y2="340" stroke="currentColor" stroke-width="0.75" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+      <div class="about-text">
+        <div class="section-head">
+          <h2>About</h2>
+        </div>
+        <p>I'm a mechanical engineering student who likes problems that don't fully resolve until you've built and tested the thing. Most of my time outside class goes to my school's Formula SAE team, where I work on suspension design, and to independent projects that let me learn a new tool by using it on something real.</p>
+        <p>I care about design that survives contact with a tolerance stack-up, a budget, and a deadline — not just a rendering. My longer-term interest is in mechanical design for robotics and automation, and I'm actively looking for internships where I can keep building things that get tested outside of a simulation.</p>
+        <ul class="about-facts">
+          <li><span>Location</span>Philadelphia, PA</li>
+          <li><span>Program</span>B.S. Mechanical Engineering, expected 2027</li>
+          <li><span>Focus</span>Design, analysis &amp; manufacturing</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section section-alt">
+    <div class="wrap contact-wrap">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Open to internships, co-ops, and collaboration on interesting builds.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:michael.yang@example.com" class="contact-link">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">michael.yang@example.com</span>
+        </a>
+        <a href="https://linkedin.com/in/michaelyang" class="contact-link" target="_blank" rel="noopener">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">linkedin.com/in/michaelyang</span>
+        </a>
+        <a href="https://github.com/michaelyang" class="contact-link" target="_blank" rel="noopener">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">github.com/michaelyang</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="titleblock">
+  <div class="wrap titleblock-inner">
+    <div class="tb-cell"><span>Name</span>Michael Yang — Portfolio</div>
+    <div class="tb-cell"><span>Sheet</span>1 of 1</div>
+    <div class="tb-cell"><span>Rev</span><span id="tb-year"></span></div>
+    <div class="tb-cell"><span>Scale</span>1:1</div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
