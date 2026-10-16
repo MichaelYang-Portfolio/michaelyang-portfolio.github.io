@@ -1,207 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Michael Yang — Mechanical Engineering Portfolio</title>
-<meta name="description" content="Mechanical engineering student portfolio — design, analysis, and manufacturing projects.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Yang — Mechanical Engineer</title> <!-- EDIT: page title -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a href="#top" class="logo">Michael Yang</a>
-    <nav class="site-nav">
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a href="assets/resume.pdf" class="btn btn-ghost btn-small nav-resume">Resume</a>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
+  <!-- ===== Fixed Nav ===== -->
+  <nav class="nav">
+    <a href="#hero" class="nav__brand">Michael Yang</a> <!-- EDIT: name -->
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="/assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li> <!-- EDIT -->
+    </ul>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+  </nav>
 
-<main id="top">
+  <!-- ===== Hero ===== -->
+  <header id="hero" class="hero">
+    <canvas id="constellation" class="hero__canvas"></canvas> <!-- particle constellation -->
+    <div id="spotlight" class="hero__spotlight"></div>          <!-- cursor gradient glow -->
 
-  <!-- HERO / LANDING -->
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="hero-kicker">Mechanical Engineering Student</p>
-      <h1>Hi, I'm Michael.<br>I build things that move.</h1>
-      <p class="hero-lede">CAD design, structural analysis, and hands-on prototyping — this is where I keep the projects that taught me the most.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">See my work</a>
-        <a href="#contact" class="btn btn-ghost">Say hi</a>
+    <!-- Only the name parallaxes; tagline + buttons stay fixed -->
+    <div class="hero__content" id="heroContent">
+      <h1 class="hero__name reveal-load" id="heroName" data-depth="45">Michael Yang</h1> <!-- EDIT: name -->
+      <p class="hero__tagline reveal-load">
+        <span id="rotator"></span><span class="cursor-bar">|</span>
+      </p>
+      <div class="hero__btns reveal-load">
+        <a href="#projects" class="btn">See My Work</a>
+        <a href="#contact" class="btn btn--outline">Say Hi!</a>
       </div>
     </div>
-    <a href="#projects" class="scroll-cue" aria-label="Scroll to projects">
-      <span class="scroll-cue-dot"></span>
+
+    <!-- Scroll cue: mouse-style oblong with a bobbing dot inside -->
+    <a href="#about" class="scroll-cue" aria-label="Scroll down">
+      <span class="scroll-cue__mouse"><span class="scroll-cue__dot"></span></span>
     </a>
-  </section>
+  </header>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Projects</h2>
-        <p>A few things I've designed, analyzed, and built. Hover a card for details.</p>
+  <main>
+    <!-- ===== About ===== -->
+    <section id="about" class="section reveal">
+      <h2 class="section__title">About</h2>
+      <p class="about__bio">
+        <!-- EDIT: short bio -->
+        I'm a mechanical engineer focused on turning ideas into functional hardware —
+        from CAD and FEA to hands-on prototyping and testing. I enjoy clean design,
+        efficient mechanisms, and solving problems end-to-end.
+      </p>
+      <a href="/assets/resume.pdf" class="btn btn--outline" target="_blank" rel="noopener">View Résumé (PDF)</a>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section reveal">
+      <h2 class="section__title">Projects</h2>
+      <div class="projects" id="projectGrid"></div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section reveal">
+      <h2 class="section__title">Contact</h2>
+      <ul class="contact__list">
+        <li><a href="mailto:mchyang@engineering.upenn.edu">mchyang@engineering.upenn.edu</a></li> <!-- EDIT -->
+        <li><a href="https://linkedin.com/in/username" target="_blank" rel="noopener">LinkedIn</a></li> <!-- EDIT -->
+        <li><a href="https://github.com/username" target="_blank" rel="noopener">GitHub</a></li> <!-- EDIT -->
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">© <span id="year"></span> Michael Yang</footer> <!-- EDIT -->
+
+  <!-- ===== Project Modal ===== -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal__card" role="dialog" aria-modal="true">
+      <button class="modal__close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="carousel" id="carousel">
+        <img class="carousel__img" id="carouselImg" src="" alt="" />
+        <button class="carousel__btn carousel__btn--prev" id="carPrev" aria-label="Previous">&#8249;</button>
+        <button class="carousel__btn carousel__btn--next" id="carNext" aria-label="Next">&#8250;</button>
       </div>
-
-      <div class="project-grid">
-
-        <article class="project-card" style="--tint:#5C93B8">
-          <div class="project-media">
-            <span class="project-emoji">🏎️</span>
-          </div>
-          <div class="project-basic">
-            <h3>Formula SAE Suspension Redesign</h3>
-            <span class="project-hint">Hover for details</span>
-          </div>
-          <div class="project-overlay">
-            <h3>Formula SAE Suspension Redesign</h3>
-            <p>Redesigned the front double-wishbone geometry, cutting unsprung mass by 18% while holding camber gain within 0.5° across full travel.</p>
-            <ul class="project-tags">
-              <li>SolidWorks</li><li>MATLAB</li><li>Track-tested</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="project-card" style="--tint:#E8873A">
-          <div class="project-media">
-            <span class="project-emoji">🖐️</span>
-          </div>
-          <div class="project-basic">
-            <h3>3D-Printed Prosthetic Hand</h3>
-            <span class="project-hint">Hover for details</span>
-          </div>
-          <div class="project-overlay">
-            <h3>3D-Printed Prosthetic Hand</h3>
-            <p>Designed a low-cost, underactuated tendon-driven hand for a nonprofit prosthetics initiative — under $50 in materials.</p>
-            <ul class="project-tags">
-              <li>Fusion 360</li><li>FDM printing</li><li>Field-tested</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="project-card" style="--tint:#7A9E7E">
-          <div class="project-media">
-            <span class="project-emoji">🌡️</span>
-          </div>
-          <div class="project-basic">
-            <h3>Compact Heat Exchanger Optimization</h3>
-            <span class="project-hint">Hover for details</span>
-          </div>
-          <div class="project-overlay">
-            <h3>Compact Heat Exchanger Optimization</h3>
-            <p>Ran a parametric CFD sweep on fin geometry, improving heat transfer per unit pressure drop by 23%.</p>
-            <ul class="project-tags">
-              <li>ANSYS Fluent</li><li>Python</li><li>Capstone project</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="project-card" style="--tint:#B85C6B">
-          <div class="project-media">
-            <span class="project-emoji">🦾</span>
-          </div>
-          <div class="project-basic">
-            <h3>CNC-Machined Robotic Gripper</h3>
-            <span class="project-hint">Hover for details</span>
-          </div>
-          <div class="project-overlay">
-            <h3>CNC-Machined Robotic Gripper</h3>
-            <p>Machined an aluminum two-finger parallel gripper from raw stock, writing and verifying toolpaths on a 3-axis Haas mill.</p>
-            <ul class="project-tags">
-              <li>Mastercam</li><li>Haas VF-2</li><li>In active use</li>
-            </ul>
-          </div>
-        </article>
-
+      <div class="modal__body">
+        <h3 id="modalTitle"></h3>
+        <span id="modalStatus" class="badge"></span>
+        <p id="modalDesc"></p>
+        <p class="modal__tools"><strong>Tools:</strong> <span id="modalTools"></span></p>
       </div>
     </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="section section-alt">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Skills</h2>
-        <p>Tools and methods I reach for most.</p>
-      </div>
-
-      <div class="skill-group">
-        <h4>Design &amp; CAD</h4>
-        <div class="pills">
-          <span class="pill">SolidWorks</span>
-          <span class="pill">Fusion 360</span>
-          <span class="pill">GD&amp;T</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h4>Simulation &amp; Analysis</h4>
-        <div class="pills">
-          <span class="pill">ANSYS</span>
-          <span class="pill">MATLAB</span>
-          <span class="pill">Python</span>
-        </div>
-      </div>
-      <div class="skill-group">
-        <h4>Manufacturing</h4>
-        <div class="pills">
-          <span class="pill">CNC Milling</span>
-          <span class="pill">Manual Lathe</span>
-          <span class="pill">3D Printing</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="section about">
-    <div class="wrap about-grid">
-      <div class="about-photo" aria-hidden="true">
-        <div class="about-photo-shape"></div>
-      </div>
-      <div class="about-text">
-        <div class="section-head">
-          <h2>About</h2>
-        </div>
-        <p>I'm a mechanical engineering student who likes problems that don't fully resolve until you've built and tested the thing. Most of my time outside class goes to my school's Formula SAE team, and to independent projects that let me learn a new tool by using it on something real.</p>
-        <p>I'm currently looking for internships where I can keep building things that get tested outside of a simulation.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="section section-alt">
-    <div class="wrap contact-wrap">
-      <div class="section-head">
-        <h2>Let's talk</h2>
-        <p>Open to internships, co-ops, and interesting builds.</p>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:michael.yang@example.com" class="contact-link">Email</a>
-        <a href="https://linkedin.com/in/michaelyang" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/michaelyang" class="contact-link" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p>&copy; <span id="footer-year"></span> Michael Yang</p>
   </div>
-</footer>
 
-<script src="js/script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
