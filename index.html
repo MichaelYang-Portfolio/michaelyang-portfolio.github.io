@@ -3,7 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Michael Yang — Mechanical Engineer</title> <!-- EDIT: page title -->
+  <title>Michael Yang — Mechanical Engineer</title>
+  <meta name="description" content="Portfolio of Michael Yang, a mechanical engineering and physics student at the University of Pennsylvania (VIPER). Suspension design, FEA, prototyping, and testing." />
+  <meta name="theme-color" content="#ff6a00" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Michael Yang — Mechanical Engineer" />
+  <meta property="og:description" content="Mechanical engineering and physics at Penn. Suspension design, FEA, prototyping, and testing." />
+  <meta property="og:url" content="https://michaelyang-portfolio.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>" />
+
+  <!-- Set theme + "js" flag before first paint -->
+  <script>
+    (function () {
+      var root = document.documentElement, t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      root.setAttribute("data-theme", t);
+      root.classList.add("js");
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,24 +32,24 @@
 
   <!-- ===== Fixed Nav ===== -->
   <nav class="nav">
-    <a href="#hero" class="nav__brand">Michael Yang</a> <!-- EDIT: name -->
+    <a href="#hero" class="nav__brand">Michael Yang</a>
     <ul class="nav__links">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="/assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li> <!-- EDIT -->
+      <li><a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
-    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
   </nav>
 
   <!-- ===== Hero ===== -->
   <header id="hero" class="hero">
-    <canvas id="constellation" class="hero__canvas"></canvas> <!-- particle constellation -->
-    <div id="spotlight" class="hero__spotlight"></div>          <!-- cursor gradient glow -->
+    <canvas id="constellation" class="hero__canvas"></canvas>
+    <div id="spotlight" class="hero__spotlight"></div>
 
     <!-- Only the name parallaxes; tagline + buttons stay fixed -->
     <div class="hero__content" id="heroContent">
-      <h1 class="hero__name reveal-load" id="heroName" data-depth="45">Michael Yang</h1> <!-- EDIT: name -->
+      <h1 class="hero__name reveal-load" id="heroName" data-depth="45">Michael Yang</h1>
       <p class="hero__tagline reveal-load">
         <span id="rotator"></span><span class="cursor-bar">|</span>
       </p>
@@ -40,7 +59,7 @@
       </div>
     </div>
 
-    <!-- Scroll cue: mouse-style oblong with a bobbing dot inside -->
+    <!-- Scroll cue -->
     <a href="#about" class="scroll-cue" aria-label="Scroll down">
       <span class="scroll-cue__mouse"><span class="scroll-cue__dot"></span></span>
     </a>
@@ -51,12 +70,11 @@
     <section id="about" class="section reveal">
       <h2 class="section__title">About</h2>
       <p class="about__bio">
-        <!-- EDIT: short bio -->
         I'm a mechanical engineer focused on turning ideas into functional hardware —
         from CAD and FEA to hands-on prototyping and testing. I enjoy clean design,
         efficient mechanisms, and solving problems end-to-end.
       </p>
-      <a href="/assets/resume.pdf" class="btn btn--outline" target="_blank" rel="noopener">View Résumé (PDF)</a>
+      <a href="assets/resume.pdf" class="btn btn--outline" target="_blank" rel="noopener">View Résumé (PDF)</a>
     </section>
 
     <!-- ===== Projects ===== -->
@@ -69,18 +87,18 @@
     <section id="contact" class="section reveal">
       <h2 class="section__title">Contact</h2>
       <ul class="contact__list">
-        <li><a href="mailto:mchyang@engineering.upenn.edu">mchyang@engineering.upenn.edu</a></li> <!-- EDIT -->
-        <li><a href="https://linkedin.com/in/username" target="_blank" rel="noopener">LinkedIn</a></li> <!-- EDIT -->
-        <li><a href="https://github.com/username" target="_blank" rel="noopener">GitHub</a></li> <!-- EDIT -->
+        <li><a href="mailto:mchyang@engineering.upenn.edu">mchyang@engineering.upenn.edu</a></li>
+        <li><a href="https://linkedin.com/in/michael-yang-upenn" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/michaelyang-portfolio" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </section>
   </main>
 
-  <footer class="footer">© <span id="year"></span> Michael Yang</footer> <!-- EDIT -->
+  <footer class="footer">© <span id="year"></span> Michael Yang</footer>
 
   <!-- ===== Project Modal ===== -->
   <div id="modal" class="modal" aria-hidden="true">
-    <div class="modal__card" role="dialog" aria-modal="true">
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal__close" id="modalClose" aria-label="Close">&times;</button>
       <div class="carousel" id="carousel">
         <img class="carousel__img" id="carouselImg" src="" alt="" />

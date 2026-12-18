@@ -39,9 +39,9 @@ body{
 /* ===== Hero ===== */
 .hero{
   position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;text-align:center;padding:2rem;overflow:hidden;perspective:700px;
+  justify-content:center;text-align:center;padding:2rem;overflow:hidden;
 }
-.hero__canvas{position:absolute;inset:0;z-index:0}
+.hero__canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%}
 /* Cursor-follow gradient spotlight */
 .hero__spotlight{
   position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -51,8 +51,8 @@ body{
 }
 .hero__content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1rem}
 
-/* Name + tagline */
-.hero__name{font-size:clamp(3rem,10vw,7rem);font-weight:800;letter-spacing:-.03em;line-height:1;transition:transform .15s ease-out;will-change:transform}
+/* Name + tagline (parallax uses `translate`, separate from the load-in `transform`) */
+.hero__name{font-size:clamp(3rem,10vw,7rem);font-weight:800;letter-spacing:-.03em;line-height:1;transition:translate .15s ease-out;will-change:translate}
 .hero__tagline{color:var(--muted);font-size:1.2rem;min-height:1.6em}
 .cursor-bar{color:var(--accent);animation:blink 1s step-end infinite}
 @keyframes blink{50%{opacity:0}}
@@ -91,14 +91,14 @@ body{
 }
 
 /* ===== Sections ===== */
-.section{max-width:1100px;margin:0 auto;padding:5rem 2rem}
+.section{max-width:1100px;margin:0 auto;padding:5rem 2rem;scroll-margin-top:60px}
 .section__title{font-size:2.2rem;margin-bottom:1.5rem;font-weight:800;position:relative;display:inline-block}
 .section__title::after{content:"";position:absolute;left:0;bottom:-8px;width:48px;height:4px;background:var(--accent);border-radius:4px}
 .about__bio{color:var(--muted);max-width:640px;margin-bottom:1.5rem}
 
-/* Reveal on scroll */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visible{opacity:1;transform:none}
+/* Reveal on scroll (only hides content when JS is running) */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible{opacity:1;transform:none}
 
 /* ===== Projects grid ===== */
 .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem}
@@ -135,7 +135,7 @@ body{
 .modal__close{position:absolute;top:1rem;right:1rem;z-index:5;background:var(--accent);color:#fff;border:none;
   width:38px;height:38px;border-radius:50%;font-size:1.4rem;cursor:pointer;line-height:1}
 .carousel{position:relative;width:100%;height:55%;background:#000}
-.carousel__img{width:100%;height:100%;object-fit:cover}
+.carousel__img{width:100%;height:100%;object-fit:contain}
 .carousel__btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:#fff;border:none;
   width:44px;height:44px;border-radius:50%;font-size:1.6rem;cursor:pointer;transition:background .2s}
 .carousel__btn:hover{background:var(--accent)}
@@ -144,4 +144,36 @@ body{
 .modal__body h3{font-size:1.8rem;margin-bottom:.5rem}
 .modal__tools{margin-top:1rem;color:var(--muted)}
 
-@media(max-width:600px){.nav{padding:.8rem 1rem}.nav__links{gap:1rem;padding-right:0}}
+/* ===== Focus styles ===== */
+.card:focus-visible,
+.btn:focus-visible,
+.theme-toggle:focus-visible,
+.modal__close:focus-visible,
+.carousel__btn:focus-visible,
+.nav a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ===== Mobile ===== */
+@media(max-width:600px){
+  .nav{padding:.8rem 1rem}
+  .nav__brand{font-size:1rem}
+  .nav__links{gap:.9rem;padding-right:.6rem;font-size:.88rem}
+  .theme-toggle{padding:.3rem .5rem}
+  .section{padding:4rem 1.25rem}
+  .projects{grid-template-columns:1fr}
+  .card{height:320px}
+  .modal{padding:.75rem}
+  .modal__card{width:100%;height:92vh}
+  .modal__body{padding:1.25rem}
+}
+@media(max-width:420px){ .nav__brand{display:none} }
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;animation-delay:0s !important;
+    animation-iteration-count:1 !important;transition-duration:.01ms !important;
+  }
+  .cursor-bar{display:none}
+  .scroll-cue__dot{animation:none;opacity:1}
+}
