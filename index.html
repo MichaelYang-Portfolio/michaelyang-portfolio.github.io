@@ -69,13 +69,14 @@
     <section id="about" class="section reveal">
       <h2 class="section__title">About</h2>
       <p class="about__bio">
-        I'm pursuing a dual degree in Mechanical Engineering (BSE) and Physics (BA) in the University of 
-        Pennsylvania's Vagelos Integrated Program in Energy Research (VIPER). I lead the suspension subteam
-        at Penn Electric Racing and study the unsteady dynamics of flexible airfoils in Penn's AWARE lab.
+        I'm a sophomore from Montreal pursuing a dual degree in Mechanical Engineering (BSE)
+        and Physics (BA) in Penn's Vagelos Integrated Program in Energy Research (VIPER).
+        I lead the suspension subteam at Penn Electric Racing and study flexible flapping
+        wings in Penn's AWARE lab.
       </p>
       <p class="about__bio">
         You might think I have a natural affinity for the ground. You'll usually find me
-        lying down, whether I'm diving for a volleyball or assembling our race car's suspension.
+        lying down, whether I'm diving for a volleyball or assembling a suspension.
       </p>
       <a href="assets/resume.pdf" class="btn btn--outline" target="_blank" rel="noopener">View Résumé (PDF)</a>
     </section>
@@ -102,16 +103,27 @@
   <div id="modal" class="modal" aria-hidden="true">
     <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal__close" id="modalClose" aria-label="Close">&times;</button>
-      <div class="carousel" id="carousel">
-        <img class="carousel__img" id="carouselImg" src="" alt="" />
-        <button class="carousel__btn carousel__btn--prev" id="carPrev" aria-label="Previous">&#8249;</button>
-        <button class="carousel__btn carousel__btn--next" id="carNext" aria-label="Next">&#8250;</button>
+
+      <div class="gallery">
+        <div class="gallery__stage" id="galleryStage">
+          <img class="gallery__img" id="galleryImg" src="" alt="" />
+          <button class="gallery__btn gallery__btn--prev" id="carPrev" aria-label="Previous image">&#8249;</button>
+          <button class="gallery__btn gallery__btn--next" id="carNext" aria-label="Next image">&#8250;</button>
+        </div>
+        <div class="gallery__meta">
+          <p class="gallery__caption" id="galleryCaption"></p>
+          <span class="gallery__count" id="galleryCount"></span>
+        </div>
+        <div class="gallery__thumbs" id="galleryThumbs"></div>
       </div>
-      <div class="modal__body">
-        <h3 id="modalTitle"></h3>
+
+      <div class="modal__info">
         <span id="modalStatus" class="badge"></span>
-        <p id="modalDesc"></p>
-        <p class="modal__tools"><strong>Tools:</strong> <span id="modalTools"></span></p>
+        <h3 id="modalTitle"></h3>
+        <p class="modal__summary" id="modalSummary"></p>
+        <ul class="tags" id="modalTags"></ul>
+        <p class="modal__desc" id="modalDesc"></p>
+        <ul class="highlights" id="modalHighlights"></ul>
       </div>
     </div>
   </div>

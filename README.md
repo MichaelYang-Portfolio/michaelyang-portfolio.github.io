@@ -1,6 +1,6 @@
 # Michael Yang — Engineering Portfolio
 
-A single-page portfolio for a mechanical engineering student. It has an interactive hero (particle constellation, cursor spotlight, typewriter tagline), image-card projects that open in a modal carousel, and a light/dark theme toggle. It is plain HTML, CSS, and JavaScript with no build step or dependencies. The only external resource is the Inter font from Google Fonts.
+A single-page portfolio for a mechanical engineering student. It has an interactive hero (particle constellation, cursor spotlight, typewriter tagline), image-card projects that open in a side-by-side modal gallery, and a light/dark theme toggle. It is plain HTML, CSS, and JavaScript with no build step or dependencies. The only external resource is the Inter font from Google Fonts.
 
 Live site: https://michaelyang-portfolio.github.io/
 
@@ -9,14 +9,15 @@ Live site: https://michaelyang-portfolio.github.io/
 ```
 index.html        Page structure and static content (nav, hero, about, contact, modal shell)
 css/style.css     All styling: theme variables, layout, animations, responsive rules
-js/script.js      Project data, card rendering, hero effects, modal/carousel, theme toggle
+js/script.js      Project data, card rendering, hero effects, modal/gallery, theme toggle
 assets/           Resume PDF and project images
 ```
 
 ## How the site works
 
 - **Hero:** a canvas particle constellation that connects to the cursor, an orange spotlight that follows the mouse, and a typewriter tagline that cycles through phrases.
-- **Projects:** cards are generated from the `projects` array at the top of `js/script.js`. They are not written in the HTML. Clicking a card (or pressing Enter/Space on it) opens a modal with an image carousel, status badge, full description, and tools list. Arrow keys change images and Esc closes the modal.
+- **Projects:** cards are generated from the `projects` array at the top of `js/script.js`. They are not written in the HTML. Clicking a card (or pressing Enter/Space on it) opens a modal.
+- **Project modal:** the gallery is on the left (main image, caption, counter, thumbnail strip) and the text is on the right (status, title, summary, tool tags, intro paragraph, bullet highlights). On phones the gallery sits on top and the text scrolls below it. Arrow keys, the arrow buttons, thumbnails, and swipe all change images. Esc closes the modal.
 - **Theme:** colors are CSS variables. The toggle in the nav sets `data-theme` on `<html>`. The choice is saved in `localStorage`, and the first visit follows the system light/dark setting.
 - **Scroll reveal:** sections with the `.reveal` class fade in via an `IntersectionObserver`. They are only hidden when JavaScript is running.
 - **Accessibility:** visible focus outlines, keyboard-operable cards, a focus-trapped modal, and `prefers-reduced-motion` support (static tagline and constellation, minimal animation).
@@ -26,7 +27,7 @@ assets/           Resume PDF and project images
 ### Text and links (`index.html`)
 - Page title, meta description, and Open Graph tags (in `<head>`)
 - Nav brand and hero name
-- About bio
+- About text (two paragraphs)
 - Email and LinkedIn links in the Contact section
 - Footer name
 
@@ -39,20 +40,28 @@ Each project is one object in the `projects` array:
 ```js
 {
   title: "Project Name",
-  desc: "One-line summary shown on the card.",
+  desc: "One-sentence summary. Shown on the card and at the top of the modal.",
   status: "completed",          // "completed" | "ongoing" | "planned"
-  tools: "SolidWorks, ANSYS, Python",
-  full: "Longer description shown in the modal.",
-  images: ["assets/my-project-1.jpg", "assets/my-project-2.jpg"]
+  tools: "SolidWorks, ANSYS, Python",   // comma-separated; shown as tags
+  full: "Short intro paragraph shown in the modal.",
+  highlights: [                 // optional; shown as bullets
+    "Result or detail one",
+    "Result or detail two"
+  ],
+  images: [
+    { src: "assets/my-project-1.jpg", caption: "What this image shows" },
+    { src: "assets/my-project-2.jpg", caption: "Another caption" }
+  ]
 }
 ```
 
-- The **first image** is used as the card background, and all images appear in the modal carousel.
+- `images` can also be plain strings (`"assets/a.jpg"`), which gives an image with no caption.
+- The **first image** is used as the card background, and all images appear in the modal gallery.
 - Each project needs at least one image, or the card and modal will be blank.
-- Projects with a single image hide the carousel arrows automatically.
+- Projects with a single image hide the arrows, counter, and thumbnail strip automatically.
 - To add a project, copy an object, paste it after a comma, and edit it. The order in the array is the order on the page.
 - Badge colors come from `.badge--completed`, `.badge--ongoing`, and `.badge--planned` in `style.css`.
-- Modal images use `object-fit: contain`, so renders and plots are not cropped.
+- Modal images keep their natural size (they are never stretched past it), so use sharp source images, ideally about 1600px wide.
 
 ### Resume
 Save your resume as `assets/resume.pdf`. It is linked from the nav and from the About section.
@@ -65,10 +74,10 @@ All colors are variables at the top of the file:
 
 ## Before publishing — checklist
 
-- [ ] Replace the placeholder projects (Robotic Gripper, Thermal Test Rig, Foldable Drone Frame) with real ones
 - [ ] Add the project images referenced in `images` to `assets/`
-- [ ] Add `assets/resume.pdf`
-- [ ] Update the bio and tagline phrases
+- [ ] Add `assets/resume.pdf` (lowercase, exact name)
+- [ ] Add the rest of your projects
+- [ ] Update the tagline phrases
 - [ ] Check the site at phone width (about 375px) and in both themes
 
 ## Publish to GitHub Pages

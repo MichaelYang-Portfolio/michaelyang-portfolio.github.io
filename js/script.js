@@ -1,34 +1,36 @@
-/* ===== Project data — EDIT / duplicate entries below ===== */
+/* ===== Project data — EDIT / duplicate entries below =====
+   images: plain strings OR { src, caption } objects (captions show under the image)
+   tools:  comma-separated string, shown as tags
+   highlights: optional bullet list shown in the modal
+*/
 const projects = [
   {
-    title: "FSAE EV Suspension and Steering Systems",
-    desc: "Led a 5-person subteam through a ground-up suspension and steering redesign for Penn Electric Racing's transition to a 4WD car.",
+    title: "FSAE EV Suspension Redesign",
+    desc: "Led a 5-person subteam through a ground-up suspension redesign for Penn Electric Racing's first 4WD car.",
     status: "ongoing",
-    tools: "SolidWorks, ANSYS, Lotus Shark, in-house load solver, welding, machining, Instron UTM",
-    full: "As Suspension Lead for Penn Electric Racing, I led five engineers through architecture selection, design, manufacturing and validation of the REV12 suspension for our switch from rear-wheel to four-wheel drive. We compared 5 architectures and 16 adjustability configurations before choosing a layout with antiroll bars and shocks going across the chassis, which improved bump/roll kinematics by 20% despite 40% less packaging space. I cut hardpoint iteration time by 30% by linking Lotus, CAD and our load solver, and FEA-driven redesigns took 20% off the mass of the mounting tabs. For manufacturing, I designed laser-cut welding fixtures that hold tab alignment to ±0.03 in, wrote 30+ manufacturing-ready drawings, and built a team-wide stock tracker that saved $600+ in material. I wrote the RFQ for suspension sponsorship, which helped earn a near-perfect score in the FSAE EV Cost Scenario. Instron testing matched my hand calculations to within 2%, which let us make the pushrods 25% lighter.",
-    images: ["assets/suspension-1.jpg",  "assets/suspension-2.jpg", "assets/suspension-3.jpg", "assets/suspension-4.jpg"]
-},
-  {
-    title: "Thermal Test Rig",
-    desc: "Automated bench for heat-sink characterization.",
-    status: "ongoing",
-    tools: "Arduino, MATLAB, Sheet Metal",
-    full: "A test rig that logs temperature curves across heat-sink geometries. Currently expanding sensor coverage and automation.",
-    images: ["assets/proj2-a.jpg", "assets/proj2-b.jpg"]
-  },
-  {
-    title: "Foldable Drone Frame",
-    desc: "Lightweight carbon frame with folding arms.",
-    status: "planned",
-    tools: "CATIA, Composites, CNC",
-    full: "Concept for a compact, foldable quadcopter frame optimized for stiffness-to-weight. Design phase in progress.",
-    images: ["assets/proj3-a.jpg", "assets/proj3-b.jpg"]
+    tools: "Lotus Shark, SolidWorks, ANSYS, In-house load solver, Instron UTM, Welding",
+    full: "As Suspension Lead, I led five engineers through architecture selection, design, manufacturing and validation of the REV12 suspension for our switch from rear-wheel to four-wheel drive.",
+    highlights: [
+      "Compared 5 architectures and 16 adjustability configurations, then chose a pushrod layout with antiroll bars",
+      "Improved bump/roll kinematics by 20% despite 40% less packaging space",
+      "Cut hardpoint iteration time by 30% by linking Lotus, CAD and the load solver",
+      "Took 20% off mounting-tab mass with FEA-driven redesigns",
+      "Laser-cut welding fixtures hold chassis tab alignment to ±0.03 in",
+      "Instron tests matched hand calculations within 2%, which let us lighten the pushrods"
+    ],
+    images: [
+      { src: "assets/suspension-1.jpg", caption: "Full suspension SolidWorks CAD assembly" },
+      { src: "assets/suspension-2.jpg", caption: "Multi-body ANSYS Mechanical FEA on the rockers" },
+      { src: "assets/suspension-3.jpg", caption: "Lotus Shark suspension kinematics solver for hardpoint optimization" },
+      { src: "assets/suspension-4.jpg", caption: "In-house suspension load solver" }
+    ]
   }
 ];
 
 /* ===== Shared state ===== */
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cap = s => s[0].toUpperCase() + s.slice(1);
+const asImg = i => typeof i === "string" ? { src: i, caption: "" } : i;   // accepts old or new image format
 
 /* ===== Render project cards ===== */
 const grid = document.getElementById("projectGrid");
@@ -39,7 +41,7 @@ projects.forEach((p, i) => {
   card.tabIndex = 0;
   card.setAttribute("role", "button");
   card.setAttribute("aria-label", `${p.title} — open details`);
-  card.style.backgroundImage = `url('${p.images[0]}')`;
+  card.style.backgroundImage = `url('${asImg(p.images[0]).src}')`;
   card.innerHTML = `
     <div class="card__content">
       <span class="badge badge--${p.status}">${cap(p.status)}</span>
@@ -166,33 +168,70 @@ readParticleColor();
 sizeCanvas();
 if (reduceMotion) drawParticles();   // static constellation, no animation
 
-/* ================= MODAL + CAROUSEL ================= */
+/* ================= MODAL + GALLERY ================= */
 const modal = document.getElementById("modal");
 const modalCard = modal.querySelector(".modal__card");
-const carImg = document.getElementById("carouselImg");
+const galStage = document.getElementById("galleryStage");
+const galImg = document.getElementById("galleryImg");
+const galCaption = document.getElementById("galleryCaption");
+const galCount = document.getElementById("galleryCount");
+const galThumbs = document.getElementById("galleryThumbs");
 const carPrev = document.getElementById("carPrev");
 const carNext = document.getElementById("carNext");
 let current = 0, imgIndex = 0, lastFocus = null;
 
 const isOpen = () => modal.classList.contains("open");
+const makeLi = (cls, text) => {
+  const li = document.createElement("li");
+  if (cls) li.className = cls;
+  li.textContent = text;
+  return li;
+};
 
 function openModal(i){
   current = i; imgIndex = 0;
   lastFocus = document.activeElement;
   const p = projects[i];
+  const imgs = p.images.map(asImg);
+  const multi = imgs.length > 1;
+
   document.getElementById("modalTitle").textContent = p.title;
-  document.getElementById("modalDesc").textContent = p.full;
-  document.getElementById("modalTools").textContent = p.tools;
+  document.getElementById("modalSummary").textContent = p.desc;
+  document.getElementById("modalDesc").textContent = p.full || "";
   const status = document.getElementById("modalStatus");
   status.textContent = cap(p.status);
   status.className = `badge badge--${p.status}`;
-  const multi = p.images.length > 1;
-  carPrev.hidden = carNext.hidden = !multi;       // no arrows for single-image projects
+
+  // Tool tags (from the comma-separated `tools` string)
+  document.getElementById("modalTags").replaceChildren(
+    ...p.tools.split(",").map(t => t.trim()).filter(Boolean).map(t => makeLi("tag", t))
+  );
+
+  // Optional bullet highlights
+  const hl = document.getElementById("modalHighlights");
+  hl.replaceChildren(...(p.highlights || []).map(h => makeLi("", h)));
+  hl.hidden = !(p.highlights && p.highlights.length);
+
+  // Thumbnails only exist for multi-image projects (keeps the focus trap clean)
+  galThumbs.replaceChildren(...(multi ? imgs.map((im, k) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "thumb";
+    b.setAttribute("aria-label", `Show image ${k + 1}: ${im.caption || p.title}`);
+    const t = document.createElement("img");
+    t.src = im.src; t.alt = ""; t.loading = "lazy";
+    b.appendChild(t);
+    b.addEventListener("click", () => { imgIndex = k; showImg(); });
+    return b;
+  }) : []));
+  carPrev.hidden = carNext.hidden = galThumbs.hidden = galCount.hidden = !multi;
+
   showImg();
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";        // lock background scroll
   modalCard.scrollTop = 0;
+  galThumbs.scrollLeft = 0;
   document.getElementById("modalClose").focus();
 }
 function closeModal(){
@@ -203,20 +242,37 @@ function closeModal(){
   if (lastFocus) lastFocus.focus();               // return focus to the card
 }
 function showImg(){
-  const imgs = projects[current].images;
-  carImg.src = imgs[imgIndex];
-  carImg.alt = `${projects[current].title} image ${imgIndex + 1} of ${imgs.length}`;
+  const p = projects[current];
+  const imgs = p.images.map(asImg);
+  const im = imgs[imgIndex];
+  galImg.src = im.src;
+  galImg.alt = im.caption || `${p.title} image ${imgIndex + 1} of ${imgs.length}`;
+  galCaption.textContent = im.caption || "";
+  galCount.textContent = `${imgIndex + 1} / ${imgs.length}`;
+  [...galThumbs.children].forEach((b, k) => b.setAttribute("aria-current", k === imgIndex));
+  const active = galThumbs.children[imgIndex];
+  if (active) galThumbs.scrollLeft = active.offsetLeft - (galThumbs.clientWidth - active.offsetWidth) / 2;
 }
 function step(dir){
-  const imgs = projects[current].images;
-  if (imgs.length < 2) return;
-  imgIndex = (imgIndex + dir + imgs.length) % imgs.length;
+  const n = projects[current].images.length;
+  if (n < 2) return;
+  imgIndex = (imgIndex + dir + n) % n;
   showImg();
 }
 document.getElementById("modalClose").addEventListener("click", closeModal);
 carNext.addEventListener("click", () => step(1));
 carPrev.addEventListener("click", () => step(-1));
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+/* Swipe on touch screens */
+let touchX = null;
+galStage.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+galStage.addEventListener("touchend", e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+});
 
 document.addEventListener("keydown", e => {
   if (!isOpen()) return;
