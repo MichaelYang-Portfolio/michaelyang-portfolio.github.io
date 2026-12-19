@@ -55,7 +55,6 @@ projects.forEach((p, i) => {
 
 /* ================= HERO INTERACTIONS ================= */
 const hero = document.getElementById("hero");
-const heroName = document.getElementById("heroName");
 const spotlight = document.getElementById("spotlight");
 
 /* --- Reveal on load: stagger the layers --- */
@@ -84,25 +83,17 @@ function typeLoop(){
 if (reduceMotion) rotator.textContent = phrases[0];
 else typeLoop();
 
-/* --- Spotlight, parallax name, and constellation cursor --- */
-const NAME_DEPTH = parseFloat(heroName.dataset.depth) || 45;
+/* --- Spotlight + constellation cursor --- */
 const mouse = { x: null, y: null };
 
 hero.addEventListener("mousemove", e => {
   const r = hero.getBoundingClientRect();
-  const px = (e.clientX - r.left) / r.width;
-  const py = (e.clientY - r.top) / r.height;
-  spotlight.style.setProperty("--mx", `${px * 100}%`);
-  spotlight.style.setProperty("--my", `${py * 100}%`);
+  spotlight.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+  spotlight.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
   mouse.x = e.clientX - r.left;
   mouse.y = e.clientY - r.top;
-  if (!reduceMotion){
-    // `translate` is separate from `transform`, so the load-in animation can't override it
-    heroName.style.translate = `${(px - 0.5) * NAME_DEPTH}px ${(py - 0.5) * NAME_DEPTH}px`;
-  }
 });
 hero.addEventListener("mouseleave", () => {
-  heroName.style.translate = "0 0";
   mouse.x = mouse.y = null;
 });
 
