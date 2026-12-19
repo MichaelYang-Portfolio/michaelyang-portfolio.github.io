@@ -1,13 +1,13 @@
 /* ===== Project data — EDIT / duplicate entries below ===== */
 const projects = [
   {
-    title: "Robotic Gripper",
-    desc: "Compliant 3-finger gripper for delicate parts.",
-    status: "completed",
-    tools: "SolidWorks, FEA, 3D Printing",
-    full: "A compliant gripper designed for handling fragile components. Iterated through FEA and printed prototypes to tune stiffness.",
-    images: ["assets/proj1-a.jpg", "assets/proj1-b.jpg", "assets/proj1-c.jpg"]
-  },
+    title: "FSAE EV Suspension and Steering Systems",
+    desc: "Led a 5-person subteam through a ground-up suspension and steering redesign for Penn Electric Racing's transition to a 4WD car.",
+    status: "ongoing",
+    tools: "SolidWorks, ANSYS, Lotus Shark, in-house load solver, welding, machining, Instron UTM",
+    full: "As Suspension Lead for Penn Electric Racing, I led five engineers through architecture selection, design, manufacturing and validation of the REV12 suspension for our switch from rear-wheel to four-wheel drive. We compared 5 architectures and 16 adjustability configurations before choosing a layout with antiroll bars and shocks going across the chassis, which improved bump/roll kinematics by 20% despite 40% less packaging space. I cut hardpoint iteration time by 30% by linking Lotus, CAD and our load solver, and FEA-driven redesigns took 20% off the mass of the mounting tabs. For manufacturing, I designed laser-cut welding fixtures that hold tab alignment to ±0.03 in, wrote 30+ manufacturing-ready drawings, and built a team-wide stock tracker that saved $600+ in material. I wrote the RFQ for suspension sponsorship, which helped earn a near-perfect score in the FSAE EV Cost Scenario. Instron testing matched my hand calculations to within 2%, which let us make the pushrods 25% lighter.",
+    images: ["assets/suspension-1.jpg",  "assets/suspension-2.jpg", "assets/suspension-3.jpg", "assets/suspension-4.jpg"]
+},
   {
     title: "Thermal Test Rig",
     desc: "Automated bench for heat-sink characterization.",
