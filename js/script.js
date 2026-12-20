@@ -52,7 +52,7 @@ const projects = [
   },
   {
     title: "Stirling Heat Engine",
-    desc: "Designed, machined and assembled a Stirling engine that ran at 850+ RPM and was the most stable of 30+ engines in the class.",
+    desc: "Designed, machined and assembled a Stirling engine.",
     status: "completed",
     tools: "SolidWorks, SolidWorks Visualize, Manual mill, CNC mill, Lathe, Bandsaw",
     full: "A class project to design, machine and assemble a working Stirling heat engine, from the CAD model to a running engine.",
