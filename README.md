@@ -16,7 +16,7 @@ assets/           Resume PDF and project images
 ## How the site works
 
 - **Hero:** a canvas particle constellation that connects to the cursor, an orange spotlight that follows the mouse, and a typewriter tagline that cycles through phrases.
-- **Projects:** cards are generated from the `projects` array at the top of `js/script.js`. They are not written in the HTML. Clicking a card (or pressing Enter/Space on it) opens a modal.
+- **Projects and skills:** cards are generated from the `projects` and `skills` arrays at the top of `js/script.js`. They are not written in the HTML. Clicking a card (or pressing Enter/Space on it) opens a modal.
 - **Project modal:** the gallery is on the left (main image, caption, counter, thumbnail strip) and the text is on the right (status, title, summary, tool tags, intro paragraph, bullet highlights). On phones the gallery sits on top and the text scrolls below it. Arrow keys, the arrow buttons, thumbnails, and swipe all change images. Esc closes the modal.
 - **Theme:** colors are CSS variables. The toggle in the nav sets `data-theme` on `<html>`. The choice is saved in `localStorage`, and the first visit follows the system light/dark setting.
 - **Scroll reveal:** sections with the `.reveal` class fade in via an `IntersectionObserver`. They are only hidden when JavaScript is running.
@@ -64,6 +64,9 @@ Each project is one object in the `projects` array:
 - To add a project, copy an object, paste it after a comma, and edit it. The order in the array is the order on the page.
 - Badge colors come from `.badge--completed`, `.badge--ongoing`, and `.badge--planned` in `style.css`.
 - Modal images keep their natural size (they are never stretched past it), so use sharp source images, ideally about 1600px wide.
+
+### Skills (`js/script.js`)
+Skills live in the `skills` array right below `projects`. They use exactly the same format (title, desc, tools, full, highlights, images with optional captions and videos). The only difference is that `status` is optional, and the badge is hidden when it is left out. For skills, `tools` is a good place for the specific techniques covered, since it shows as tags. Skill cards open in the same modal as projects.
 
 ### Resume
 Save your resume as `assets/resume.pdf`. It is linked from the nav and from the About section.
