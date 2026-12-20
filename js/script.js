@@ -28,10 +28,10 @@ const projects = [
     ]
   },
   {
-    title: "Unsteady Dynamics of Flapping Wings",
-    desc: "Designing 3D-printed flexible wings and the robotic rig that measures how stiffness changes flapping forces in a water flume.",
+    title: "Dynamics of Flapping Wings",
+    desc: "Designing flexible wings and the robotic rig that measures how stiffness changes flapping forces in a water flume.",
     status: "ongoing",
-    tools: "Python, NI DAQ, ATI Mini40 load cell, UFactory xArm 6, Arduino, TPU 3D printing, Servo motors",
+    tools: "Python, NI DAQ, ATI Mini40 load cell, UFactory xArm 6, Arduino, 3D printing, Servo motors",
     full: "In Penn's AWARE lab I study how wing flexibility changes the forces on a flapping wing. I design the wings and the test rig, and I wrote the software that runs the experiments. PIV is planned next, to connect the force data to the flow around the wing.",
     highlights: [
       "Printed NACA 0012 wings in TPU of different hardnesses (68D, 90A, 95A) with internal spars to set and even out stiffness",
@@ -43,11 +43,10 @@ const projects = [
       "Side project: a 9-plate acrylic array on a 9-servo Arduino controller (frequency, amplitude and phase offset per plate) to study large-scale resonant flow generation"
     ],
     images: [
-      { src: "assets/aware-1.jpg", caption: "Robot arm and load cell holding a flexible wing above the flume" },
-      { src: "assets/aware-2.jpg", caption: "Net flapping loads for rigid and flexible wings, in still water and with flow" },
-      { src: "assets/aware-3.jpg", caption: "Active wing CAD: servos and antagonistic cables inside a TPU NACA 0012" },
-      { src: "assets/aware-4.jpg", caption: "A TPU 95A wing flexing by hand" },
-      { src: "assets/aware-5.jpg", caption: "9-plate acrylic array and servo controller" }
+      { src: "assets/aware-activecad.jpg", caption: "Assembly for actively controlling airfoil stiffness" },
+      { src: "assets/aware-passivecad.jpg", caption: "Assembly for passively testing airfoil" },
+      { video: "assets/aware-flume.mp4", caption: "Flapping run with the flume on" },
+      { video: "assets/aware-ventilation.mp4", caption: "Ventilation effects studied at the free surface" }
     ]
   },
   {
