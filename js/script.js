@@ -66,7 +66,30 @@ const projects = [
       { video: "assets/stirling-run.mp4", caption: "The engine running (click to pause)" },
       { src: "assets/stirling-render.jpg", caption: "Render of the engine" },
       { src: "assets/stirling-run.jpg", caption: "The engine running during the testing session" }
+    ]
+  }
+];
 
+/* ===== Skills data — same format as projects, but `status` is optional (no badge if omitted) ===== */
+const skills = [
+  {
+    title: "TIG Welding",
+    desc: "TIG welding steel for Formula SAE suspension parts, plus the fixtures that keep them aligned.",
+    tools: "TIG welding, Steel, Butt welds, Fillet welds, Welded inserts, Tabs, Laser-cut fixtures",
+    full: "Welding is how my suspension designs become real parts. I TIG weld steel, mostly for Penn Electric Racing, where I also design the fixtures that hold parts in position while they are welded.",
+    highlights: [
+      "TIG welding in steel: butt welds, fillet welds, welded inserts and tabs",
+      "Welded suspension linkages for the car, including pushrods and rear tie rods",
+      "Designed and fabricated 5 laser-cut welding fixtures that hold suspension parts to a ±0.03 in tolerance"
+    ],
+    images: [
+      { src: "assets/welding-aerotab.jpg", caption: "Aero tab welded to the chassis" },
+      { src: "assets/welding-buttfront.jpg", caption: "Butt weld, front side" },
+      { src: "assets/welding-buttback.jpg", caption: "Butt weld, back side" },
+      { src: "assets/welding-bentfillet.jpg", caption: "Fillet weld after being bent repeatedly" },
+      { src: "assets/welding-insert.jpg", caption: "Welded insert" },
+      { src: "assets/welding-socket.jpg", caption: "Rod end welded to a tube" },
+      { src: "assets/welding-cookie.jpg", caption: "Welding, but make it dessert" }
     ]
   }
 ];
@@ -86,9 +109,8 @@ const frameOf = (src, cls) => {
 };
 
 /* ===== Render project cards ===== */
-const grid = document.getElementById("projectGrid");
-
-projects.forEach((p, i) => {
+function renderCards(list, gridEl){
+list.forEach(p => {
   const card = document.createElement("div");
   card.className = "card";
   card.tabIndex = 0;
@@ -97,18 +119,21 @@ projects.forEach((p, i) => {
   const first = asImg(p.images[0]);
   card.innerHTML = `
     <div class="card__content">
-      <span class="badge badge--${p.status}">${cap(p.status)}</span>
+      ${p.status ? `<span class="badge badge--${p.status}">${cap(p.status)}</span>` : ""}
       <h3>${p.title}</h3>
       <p>${p.desc}</p>
     </div>`;
   if (first.video) card.prepend(frameOf(first.video, "card__media"));   // first frame of the video
   else card.style.backgroundImage = `url('${first.src}')`;
-  card.addEventListener("click", () => openModal(i));
+  card.addEventListener("click", () => openModal(p));
   card.addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(i); }
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(p); }
   });
-  grid.appendChild(card);
+  gridEl.appendChild(card);
 });
+}
+renderCards(projects, document.getElementById("projectGrid"));
+renderCards(skills, document.getElementById("skillGrid"));
 
 /* ================= HERO INTERACTIONS ================= */
 const hero = document.getElementById("hero");
@@ -234,7 +259,7 @@ const galCount = document.getElementById("galleryCount");
 const galThumbs = document.getElementById("galleryThumbs");
 const carPrev = document.getElementById("carPrev");
 const carNext = document.getElementById("carNext");
-let current = 0, imgIndex = 0, lastFocus = null;
+let current = null, imgIndex = 0, lastFocus = null;   // current = the project/skill being shown
 
 const isOpen = () => modal.classList.contains("open");
 const makeLi = (cls, text) => {
@@ -244,10 +269,9 @@ const makeLi = (cls, text) => {
   return li;
 };
 
-function openModal(i){
-  current = i; imgIndex = 0;
+function openModal(p){
+  current = p; imgIndex = 0;
   lastFocus = document.activeElement;
-  const p = projects[i];
   const imgs = p.images.map(asImg);
   const multi = imgs.length > 1;
 
@@ -255,8 +279,8 @@ function openModal(i){
   document.getElementById("modalSummary").textContent = p.desc;
   document.getElementById("modalDesc").textContent = p.full || "";
   const status = document.getElementById("modalStatus");
-  status.textContent = cap(p.status);
-  status.className = `badge badge--${p.status}`;
+  status.hidden = !p.status;                      // skills have no status badge
+  if (p.status){ status.textContent = cap(p.status); status.className = `badge badge--${p.status}`; }
 
   // Tool tags (from the comma-separated `tools` string)
   document.getElementById("modalTags").replaceChildren(
@@ -307,7 +331,7 @@ function closeModal(){
   if (lastFocus) lastFocus.focus();               // return focus to the card
 }
 function showImg(){
-  const p = projects[current];
+  const p = current;
   const imgs = p.images.map(asImg);
   const im = imgs[imgIndex];
   if (im.video){
@@ -333,7 +357,7 @@ function showImg(){
   if (active) galThumbs.scrollLeft = active.offsetLeft - (galThumbs.clientWidth - active.offsetWidth) / 2;
 }
 function step(dir){
-  const n = projects[current].images.length;
+  const n = current.images.length;
   if (n < 2) return;
   imgIndex = (imgIndex + dir + n) % n;
   showImg();
