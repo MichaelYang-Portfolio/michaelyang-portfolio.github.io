@@ -56,6 +56,8 @@ Each project is one object in the `projects` array:
 ```
 
 - `images` can also be plain strings (`"assets/a.jpg"`), which gives an image with no caption.
+- **Videos:** an `images` entry can be a video: `{ video: "assets/demo.mp4", caption: "..." }`. Videos autoplay muted on a loop. Clicking (or pressing Enter/Space) pauses and plays, and a ▶ shows while paused. The card and the thumbnail strip show the video's first frame (the thumbnail gets a small ▶ so visitors can tell it's a video), so pick a clip whose first frame looks good. Visitors with reduced-motion turned on start paused on the first frame and can click to play.
+- Keep each video small (aim for under about 5–10 MB). GitHub rejects files over 100 MB, and a large repo slows the site. Compress with ffmpeg: `ffmpeg -i in.mov -vf "scale=1280:-2" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart out.mp4`.
 - The **first image** is used as the card background, and all images appear in the modal gallery.
 - Each project needs at least one image, or the card and modal will be blank.
 - Projects with a single image hide the arrows, counter, and thumbnail strip automatically.

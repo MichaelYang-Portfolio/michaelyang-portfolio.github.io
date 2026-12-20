@@ -1,5 +1,7 @@
 /* ===== Project data — EDIT / duplicate entries below =====
-   images: plain strings OR { src, caption } objects (captions show under the image)
+   images: plain strings, { src, caption } objects, or videos:
+           { video: "assets/clip.mp4", caption: "..." }
+           (videos autoplay muted on loop; click to pause/play; cards and thumbnails show the first frame)
    tools:  comma-separated string, shown as tags
    highlights: optional bullet list shown in the modal
 */
@@ -24,6 +26,49 @@ const projects = [
       { src: "assets/suspension-3.jpg", caption: "Lotus Shark suspension kinematics solver for hardpoint optimization" },
       { src: "assets/suspension-4.jpg", caption: "In-house suspension load solver" }
     ]
+  },
+  {
+    title: "Unsteady Dynamics of Flapping Wings",
+    desc: "Designing 3D-printed flexible wings and the robotic rig that measures how stiffness changes flapping forces in a water flume.",
+    status: "ongoing",
+    tools: "Python, NI DAQ, ATI Mini40 load cell, UFactory xArm 6, Arduino, TPU 3D printing, Servo motors",
+    full: "In Penn's AWARE lab I study how wing flexibility changes the forces on a flapping wing. I design the wings and the test rig, and I wrote the software that runs the experiments. PIV is planned next, to connect the force data to the flow around the wing.",
+    highlights: [
+      "Printed NACA 0012 wings in TPU of different hardnesses (68D, 90A, 95A) with internal spars to set and even out stiffness",
+      "Built an active version where two servos pull antagonistic cables to change stiffness in real time (the cable mechanism is still being tested and calibrated)",
+      "Wrote Python that drives a 6-DoF robot arm through flapping motions while logging force and torque from the load cell, starting and stopping with the arm and converting readings to flume coordinates",
+      "Designed underwater load-cell mounts that avoid galvanic corrosion between the stainless sensor and other metals",
+      "Set up the lab's first GitHub repository for instrument control and trained other researchers on the arm and DAQ setup",
+      "First result: at 1 Hz and ±30° in flow, net flapping loads were about 15–25% lower for a flexible TPU 95A wing than for a rigid PLA one",
+      "Side project: a 9-plate acrylic array on a 9-servo Arduino controller (frequency, amplitude and phase offset per plate) to study large-scale resonant flow generation"
+    ],
+    images: [
+      { src: "assets/aware-1.jpg", caption: "Robot arm and load cell holding a flexible wing above the flume" },
+      { src: "assets/aware-2.jpg", caption: "Net flapping loads for rigid and flexible wings, in still water and with flow" },
+      { src: "assets/aware-3.jpg", caption: "Active wing CAD: servos and antagonistic cables inside a TPU NACA 0012" },
+      { src: "assets/aware-4.jpg", caption: "A TPU 95A wing flexing by hand" },
+      { src: "assets/aware-5.jpg", caption: "9-plate acrylic array and servo controller" }
+    ]
+  },
+  {
+    title: "Stirling Heat Engine",
+    desc: "Designed, machined and assembled a Stirling engine that ran at 850+ RPM and was the most stable of 30+ engines in the class.",
+    status: "completed",
+    tools: "SolidWorks, SolidWorks Visualize, Manual mill, CNC mill, Lathe, Bandsaw",
+    full: "A class project to design, machine and assemble a working Stirling heat engine, from the CAD model to a running engine.",
+    highlights: [
+      "Designed the full assembly in SolidWorks",
+      "Machined 16 parts using a manual mill, a CNC mill and a lathe",
+      "Reached 850+ RPM in testing",
+      "Most stable and consistent engine out of 30+ engines in the class"
+    ],
+    images: [
+      { src: "assets/stirling-photo.jpg", caption: "The finished engine" },
+      { video: "assets/stirling-run.mp4", caption: "The engine running (click to pause)" },
+      { src: "assets/stirling-render.jpg", caption: "Render of the engine" },
+      { src: "assets/stirling-run.jpg", caption: "The engine running during the testing session" }
+
+    ]
   }
 ];
 
@@ -31,6 +76,15 @@ const projects = [
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const asImg = i => typeof i === "string" ? { src: i, caption: "" } : i;   // accepts old or new image format
+/* A muted <video> that only shows its first frame (used on cards and thumbnails) */
+const frameOf = (src, cls) => {
+  const v = document.createElement("video");
+  v.className = cls;
+  v.src = src + "#t=0.001";
+  v.muted = true; v.playsInline = true; v.preload = "metadata";
+  v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
+  return v;
+};
 
 /* ===== Render project cards ===== */
 const grid = document.getElementById("projectGrid");
@@ -41,13 +95,15 @@ projects.forEach((p, i) => {
   card.tabIndex = 0;
   card.setAttribute("role", "button");
   card.setAttribute("aria-label", `${p.title} — open details`);
-  card.style.backgroundImage = `url('${asImg(p.images[0]).src}')`;
+  const first = asImg(p.images[0]);
   card.innerHTML = `
     <div class="card__content">
       <span class="badge badge--${p.status}">${cap(p.status)}</span>
       <h3>${p.title}</h3>
       <p>${p.desc}</p>
     </div>`;
+  if (first.video) card.prepend(frameOf(first.video, "card__media"));   // first frame of the video
+  else card.style.backgroundImage = `url('${first.src}')`;
   card.addEventListener("click", () => openModal(i));
   card.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(i); }
@@ -173,6 +229,7 @@ const modal = document.getElementById("modal");
 const modalCard = modal.querySelector(".modal__card");
 const galStage = document.getElementById("galleryStage");
 const galImg = document.getElementById("galleryImg");
+const galVideo = document.getElementById("galleryVideo");
 const galCaption = document.getElementById("galleryCaption");
 const galCount = document.getElementById("galleryCount");
 const galThumbs = document.getElementById("galleryThumbs");
@@ -216,11 +273,14 @@ function openModal(i){
   galThumbs.replaceChildren(...(multi ? imgs.map((im, k) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "thumb";
+    b.className = "thumb" + (im.video ? " thumb--video" : "");
     b.setAttribute("aria-label", `Show image ${k + 1}: ${im.caption || p.title}`);
-    const t = document.createElement("img");
-    t.src = im.src; t.alt = ""; t.loading = "lazy";
-    b.appendChild(t);
+    if (im.video) b.appendChild(frameOf(im.video, ""));
+    else {
+      const t = document.createElement("img");
+      t.src = im.src; t.alt = ""; t.loading = "lazy";
+      b.appendChild(t);
+    }
     b.addEventListener("click", () => { imgIndex = k; showImg(); });
     return b;
   }) : []));
@@ -234,8 +294,14 @@ function openModal(i){
   galThumbs.scrollLeft = 0;
   document.getElementById("modalClose").focus();
 }
+function stopVideo(){
+  galVideo.pause();
+  galVideo.removeAttribute("src");
+  galVideo.load();                                // stops the download too
+}
 function closeModal(){
   if (!isOpen()) return;
+  stopVideo();
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
@@ -245,8 +311,22 @@ function showImg(){
   const p = projects[current];
   const imgs = p.images.map(asImg);
   const im = imgs[imgIndex];
-  galImg.src = im.src;
-  galImg.alt = im.caption || `${p.title} image ${imgIndex + 1} of ${imgs.length}`;
+  if (im.video){
+    galImg.hidden = true;
+    galVideo.hidden = false;
+    // Autoplays on loop; click (or Enter/Space) pauses and plays. Reduced-motion visitors start paused on the first frame.
+    galVideo.src = im.video + (reduceMotion ? "#t=0.001" : "");
+    galVideo.setAttribute("aria-label", `${im.caption || p.title + " video"} (click to pause or play)`);
+    galStage.classList.toggle("is-paused", reduceMotion);
+    if (!reduceMotion) galVideo.play().catch(() => {});
+  } else {
+    stopVideo();
+    galStage.classList.remove("is-paused");
+    galVideo.hidden = true;
+    galImg.hidden = false;
+    galImg.src = im.src;
+    galImg.alt = im.caption || `${p.title} image ${imgIndex + 1} of ${imgs.length}`;
+  }
   galCaption.textContent = im.caption || "";
   galCount.textContent = `${imgIndex + 1} / ${imgs.length}`;
   [...galThumbs.children].forEach((b, k) => b.setAttribute("aria-current", k === imgIndex));
@@ -259,6 +339,11 @@ function step(dir){
   imgIndex = (imgIndex + dir + n) % n;
   showImg();
 }
+const toggleVideo = () => { galVideo.paused ? galVideo.play().catch(() => {}) : galVideo.pause(); };
+galVideo.addEventListener("click", toggleVideo);
+galVideo.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleVideo(); } });
+galVideo.addEventListener("pause", () => galStage.classList.toggle("is-paused", galVideo.paused && !galVideo.hidden));
+galVideo.addEventListener("play", () => galStage.classList.remove("is-paused"));
 document.getElementById("modalClose").addEventListener("click", closeModal);
 carNext.addEventListener("click", () => step(1));
 carPrev.addEventListener("click", () => step(-1));
