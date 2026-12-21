@@ -109,6 +109,15 @@ const frameOf = (src, cls) => {
 };
 
 /* ===== Render project cards ===== */
+/* Lazy loading: a card's image/video only starts downloading when it is about to scroll into view */
+const cardObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target._loadMedia();
+    obs.unobserve(e.target);
+  });
+}, { rootMargin: "300px" });
+
 function renderCards(list, gridEl){
 list.forEach(p => {
   const card = document.createElement("div");
@@ -123,8 +132,11 @@ list.forEach(p => {
       <h3>${p.title}</h3>
       <p>${p.desc}</p>
     </div>`;
-  if (first.video) card.prepend(frameOf(first.video, "card__media"));   // first frame of the video
-  else card.style.backgroundImage = `url('${first.src}')`;
+  card._loadMedia = () => {
+    if (first.video) card.prepend(frameOf(first.video, "card__media"));   // first frame of the video
+    else card.style.backgroundImage = `url('${first.src}')`;
+  };
+  cardObserver.observe(card);
   card.addEventListener("click", () => openModal(p));
   card.addEventListener("keydown", e => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(p); }
