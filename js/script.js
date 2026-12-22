@@ -8,15 +8,16 @@
 const projects = [
   {
     title: "FSAE EV Suspension Redesign",
-    desc: "Led a 5-person subteam through a ground-up suspension redesign for Penn Electric Racing's first 4WD car.",
+    desc: "Led a 5-person subteam through a ground-up suspension and steering redesign for Penn Electric Racing's first 4WD car.",
     status: "ongoing",
     tools: "Lotus Shark, SolidWorks, ANSYS, In-house load solver, Instron UTM, Welding",
-    full: "As Suspension Lead, I led five engineers through architecture selection, design, manufacturing and validation of the REV12 suspension for our switch from rear-wheel to four-wheel drive.",
+    full: "As Suspension Lead, I led five engineers through architecture selection, design, manufacturing and validation of the REV12 suspension and steering systems for our switch from rear-wheel to four-wheel drive.",
     highlights: [
       "Compared 5 architectures and 16 adjustability configurations, then chose a pushrod layout with antiroll bars",
       "Improved bump/roll kinematics by 20% despite 40% less packaging space",
-      "Cut hardpoint iteration time by 30% by linking Lotus, CAD and the load solver",
-      "Took 20% off mounting-tab mass with FEA-driven redesigns",
+      "Reduced costs by $600+ and saved 5+ hours/week through creation of team-wide stock and fabrication tracker",
+      "Cut hardpoint iteration time by 30% by linking Lotus, CAD and the load solver, enabling 30 additional iterations",
+      "Took 30% off rocker mass with FEA-driven redesigns",
       "Laser-cut welding fixtures hold chassis tab alignment to ±0.03 in",
       "Instron tests matched hand calculations within 2%, which let us lighten the pushrods"
     ],
@@ -24,7 +25,9 @@ const projects = [
       { src: "assets/suspension-1.jpg", caption: "Full suspension SolidWorks CAD assembly" },
       { src: "assets/suspension-2.jpg", caption: "Multi-body ANSYS Mechanical FEA on the rockers" },
       { src: "assets/suspension-3.jpg", caption: "Lotus Shark suspension kinematics solver for hardpoint optimization" },
-      { src: "assets/suspension-4.jpg", caption: "In-house suspension load solver" }
+      { src: "assets/suspension-4.jpg", caption: "In-house suspension load solver" },
+      { src: "assets/suspension-instron.jpg", caption: "Proof-loading linkage and calibrating strain gauges in Instron UTM " },
+      { src: "assets/suspension-runout.jpg", caption: "Runout measurement rig after a rim was dropped" }
     ]
   },
   {
@@ -44,6 +47,7 @@ const projects = [
     ],
     images: [
       { src: "assets/aware-activecad.jpg", caption: "Assembly for actively controlling airfoil stiffness" },
+      { src: "assets/aware-active.jpg", caption: "Manufactured assembly for actively controlling airfoil stiffness" },
       { src: "assets/aware-passivecad.jpg", caption: "Assembly for passively testing airfoil" },
       { video: "assets/aware-flume.mp4", caption: "Flapping run with the flume on" },
       { video: "assets/aware-ventilation.mp4", caption: "Ventilation effects studied at the free surface" }
@@ -83,13 +87,25 @@ const skills = [
       "Designed and fabricated 5 laser-cut welding fixtures that hold suspension parts to a ±0.03 in tolerance"
     ],
     images: [
-      { src: "assets/welding-aerotab.jpg", caption: "Aero tab welded to the chassis" },
       { src: "assets/welding-buttfront.jpg", caption: "Butt weld, front side" },
-      { src: "assets/welding-buttback.jpg", caption: "Butt weld, back side" },
       { src: "assets/welding-bentfillet.jpg", caption: "Fillet weld after being bent repeatedly" },
+      { src: "assets/welding-aerotab.jpg", caption: "Aero tab welded to the chassis" },
       { src: "assets/welding-insert.jpg", caption: "Welded insert" },
       { src: "assets/welding-socket.jpg", caption: "Rod end welded to a tube" },
       { src: "assets/welding-cookie.jpg", caption: "Welding, but make it dessert" }
+    ]
+  },
+  {
+    title: "Machining & CAM",
+    desc: "Manual and CNC machining on mills and lathes, with CAM in Mastercam and conversational PT4 programming.",
+    tools: "Manual mill, CNC mill, Lathe, Mastercam, Conversational PT4 programming, Manufacturing drawings, DFM",
+    full: "I machine parts on manual and CNC mills and lathes, writing CNC programs in Mastercam and conversationally at the machine and machine fixtures as needed.",
+    highlights: [
+    ],
+    images: [
+      "assets/machining-flywheel.jpg",
+      "assets/machining-cam.jpg",
+      "assets/machining-dbt.jpg"
     ]
   }
 ];
