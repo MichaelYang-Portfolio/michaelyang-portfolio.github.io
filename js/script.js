@@ -78,8 +78,8 @@ const projects = [
 const skills = [
   {
     title: "TIG Welding",
-    desc: "TIG welding steel for Formula SAE suspension parts, plus the fixtures that keep them aligned.",
-    tools: "TIG welding, Steel, Butt welds, Fillet welds, Welded inserts, Tabs, Laser-cut fixtures",
+    desc: "TIG welding steel for Formula SAE suspension parts and chassis mounting tabs.",
+    tools: "TIG welding, Butt welds, Fillet welds, Socket Welds, Welded inserts, Tabs, Laser-cut fixtures",
     full: "Welding is how my suspension designs become real parts. I TIG weld steel, mostly for Penn Electric Racing, where I also design the fixtures that hold parts in position while they are welded.",
     highlights: [
       "TIG welding in steel: butt welds, fillet welds, welded inserts and tabs",
