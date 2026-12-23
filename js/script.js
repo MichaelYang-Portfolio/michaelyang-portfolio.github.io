@@ -107,6 +107,19 @@ const skills = [
       "assets/machining-cam.jpg",
       "assets/machining-dbt.jpg"
     ]
+  },
+  {
+    title: "Finite Element Analysis",
+    desc: "FEA in ANSYS Mechanical and SolidWorks Simulation to lighten parts without losing safety factor.",
+    tools: "ANSYS Mechanical, SolidWorks Simulation, Multi-body FEA",
+    full: "I use FEA to make parts lighter and cheaper without losing the margin they need.",
+    highlights: [
+    ],
+    images: [
+      { src: "assets/fea-rockerstress.jpg", caption: "ANSYS stress result of the rockers" },
+      { src: "assets/fea-cadeformation.jpg", caption: "ANSYS deformation result on control arms in slight bending" },
+      { src: "assets/fea-tensionstrap.jpg", caption: "SolidWorks Simulation stress result of a tension strap project" }
+    ]
   }
 ];
 
