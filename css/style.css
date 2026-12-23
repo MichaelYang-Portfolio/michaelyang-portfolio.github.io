@@ -121,9 +121,11 @@ body{
 .badge--planned{background:#6b7280}
 
 /* ===== Contact ===== */
-.contact__list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
-.contact__list a{color:var(--accent);text-decoration:none;font-weight:500}
-.contact__list a:hover{text-decoration:underline}
+.contact__msg{color:var(--muted);max-width:640px;margin-bottom:1.5rem}
+.contact__btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.contact__email{color:var(--muted);font-size:.95rem}
+.contact__email a{color:var(--accent);text-decoration:none;font-weight:500}
+.contact__email a:hover{text-decoration:underline}
 .footer{text-align:center;padding:2rem;color:var(--muted);border-top:1px solid var(--border)}
 
 /* ===== Modal ===== */
