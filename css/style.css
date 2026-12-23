@@ -119,6 +119,7 @@ body{
 .badge--completed{background:#16a34a}
 .badge--ongoing{background:var(--accent)}
 .badge--planned{background:#6b7280}
+.badge--designed{background:#2563eb}
 
 /* ===== Contact ===== */
 .contact__msg{color:var(--muted);max-width:640px;margin-bottom:1.5rem}

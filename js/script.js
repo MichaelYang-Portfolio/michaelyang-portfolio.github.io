@@ -71,6 +71,24 @@ const projects = [
       { src: "assets/stirling-render.jpg", caption: "Render of the engine" },
       { src: "assets/stirling-run.jpg", caption: "The engine running during the testing session" }
     ]
+  },
+  {
+    title: "EV Battery Vibration Table",
+    desc: "Designed a Scotch yoke shaker table to test whether the bolts in a 50 kg EV battery pack loosen.",
+    status: "designed",
+    tools: "FFT / PSD analysis, Structural analysis, Hand calculations",
+    full: "Penn Electric Racing needed to know whether the bolts on its battery cell connections hold their torque under the vibration of a real car. I designed a shaker table for a 50 kg battery pack that turns the rotation of an electric motor into fast linear motion. The rig was designed and analyzed, but not built.",
+    highlights: [
+      "Derived representative test profiles from raw track accelerometer data using FFT and PSD analysis, targeting up to 8 g at frequencies up to 100 Hz",
+      "Designed a Scotch yoke that converts the rotation of an Emrax 228 motor into high-frequency linear motion, modeled as a kinematic assembly in CAD",
+      "Specified linear bearings to keep the table stable and constrain its motion during testing",
+      "Hand-calculated the motor torque and angular velocity the mechanism requires",
+      "Checked the structure for fatigue and yield under peak dynamic loads of 4000 N",
+      "Designed to double the testing range of the previous rig"
+    ],
+    images: [
+      { src: "assets/vibration-cad.jpg", caption: "Scotch yoke shaker table CAD assembly" }
+    ]
   }
 ];
 
